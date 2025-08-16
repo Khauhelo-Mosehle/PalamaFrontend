@@ -3,9 +3,20 @@ import theme from '../styles/theme';
 
 // Simple chart component that doesn't rely on Chart.js
 export const SimpleBarChart = ({ data, labels, title }) => {
-  // Use demo data if not provided
-  const chartData = data || [65, 45, 30, 25, 20];
-  const chartLabels = labels || ['Maseru Mall', 'Maseru Central', 'Roma', 'Mafeteng', 'Leribe'];
+  const chartData = data || [];
+  const chartLabels = labels || [];
+  
+  if (!chartData.length || !chartLabels.length) {
+    return (
+      <div className="p-4">
+        <h3 className="text-lg font-semibold mb-4 text-center">{title || 'Chart'}</h3>
+        <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+          No data available
+        </div>
+      </div>
+    );
+  }
+  
   const maxValue = Math.max(...chartData);
   
   return (
@@ -22,7 +33,7 @@ export const SimpleBarChart = ({ data, labels, title }) => {
                 <div 
                   className="h-full bg-blue-500 rounded-full"
                   style={{ 
-                    width: `${(value / maxValue) * 100}%`,
+                    width: `${maxValue > 0 ? (value / maxValue) * 100 : 0}%`,
                     backgroundColor: theme.colors.primary
                   }}
                 ></div>
@@ -39,10 +50,32 @@ export const SimpleBarChart = ({ data, labels, title }) => {
 };
 
 export const SimplePieChart = ({ data, labels, title }) => {
-  // Use demo data if not provided
-  const chartData = data || [45, 25, 15, 10];
-  const chartLabels = labels || ['Completed', 'Pending', 'Cancelled', 'In Progress'];
+  const chartData = data || [];
+  const chartLabels = labels || [];
+  
+  if (!chartData.length || !chartLabels.length) {
+    return (
+      <div className="p-4">
+        <h3 className="text-lg font-semibold mb-4 text-center">{title || 'Chart'}</h3>
+        <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+          No data available
+        </div>
+      </div>
+    );
+  }
+  
   const total = chartData.reduce((sum, value) => sum + value, 0);
+  
+  if (total === 0) {
+    return (
+      <div className="p-4">
+        <h3 className="text-lg font-semibold mb-4 text-center">{title || 'Chart'}</h3>
+        <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+          No data available
+        </div>
+      </div>
+    );
+  }
   
   // Calculate percentages and starting angles
   let startAngle = 0;
@@ -96,12 +129,23 @@ export const SimplePieChart = ({ data, labels, title }) => {
 };
 
 export const SimpleLineChart = ({ data, labels, title }) => {
-  // Use demo data if not provided
-  const chartData = data || [10, 25, 15, 30, 20, 35, 45, 40, 50, 60, 55, 70];
-  const chartLabels = labels || ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const chartData = data || [];
+  const chartLabels = labels || [];
+  
+  if (!chartData.length || !chartLabels.length) {
+    return (
+      <div className="p-4">
+        <h3 className="text-lg font-semibold mb-4 text-center">{title || 'Chart'}</h3>
+        <div className="text-center py-8 text-slate-500 dark:text-slate-400">
+          No data available
+        </div>
+      </div>
+    );
+  }
+  
   const maxValue = Math.max(...chartData);
   const minValue = Math.min(...chartData);
-  const range = maxValue - minValue;
+  const range = maxValue - minValue || 1;
   
   // Calculate points for the line
   const points = chartData.map((value, index) => {

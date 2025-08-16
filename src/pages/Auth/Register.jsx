@@ -167,22 +167,10 @@ function Register() {
               </div>
             </div>
 
-            <div>
-              <label htmlFor="role" className="block text-sm font-medium text-slate-700 dark:text-slate-300">
-                I am a
-              </label>
-              <div className="mt-1">
-                <select
-                  id="role"
-                  name="role"
-                  value={formData.role}
-                  onChange={handleChange}
-                  className="input-field"
-                >
-                  <option value="passenger">Passenger</option>
-                  <option value="driver">Driver</option>
-                </select>
-              </div>
+            <div className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
+              <p className="text-sm text-blue-800 dark:text-blue-300">
+                <strong>Note:</strong> Only passengers can register directly. Drivers must be registered by an administrator for security purposes.
+              </p>
             </div>
 
             <div>

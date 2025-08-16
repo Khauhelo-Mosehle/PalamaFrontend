@@ -293,26 +293,18 @@ function RequestRide() {
               ></textarea>
             </div>
             
-            {/* Fare Estimate */}
+            {/* Pricing Info */}
             {pickupLocation && dropoffLocation && (
               <div className="mb-6 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
-                <h3 className="font-medium text-blue-800 dark:text-blue-300 mb-2">Fare Estimate</h3>
-                <div className="flex justify-between items-center">
-                  <div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
-                      Distance: {calculateDistance(pickupLocation.coords, dropoffLocation.coords).toFixed(2)} km
-                    </p>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
-                      Estimated time: {calculateEta(pickupLocation.coords, dropoffLocation.coords)} minutes
-                    </p>
-                  </div>
-                  <div className="text-xl font-bold text-blue-600 dark:text-blue-400">
-                    M{calculateFare(pickupLocation.coords, dropoffLocation.coords).toFixed(2)}
-                  </div>
+                <h3 className="font-medium text-blue-800 dark:text-blue-300 mb-2">Pricing Information</h3>
+                <div className="text-center">
+                  <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">
+                    Local rides start at <span className="font-semibold text-blue-600">M13</span>
+                  </p>
+                  <p className="text-xs text-slate-500 dark:text-slate-500">
+                    Final fare is negotiable between you and the driver
+                  </p>
                 </div>
-                <p className="text-xs text-slate-500 dark:text-slate-500 mt-2">
-                  * Final fare may vary based on actual distance and time
-                </p>
               </div>
             )}
             
@@ -340,40 +332,6 @@ function RequestRide() {
   );
 }
 
-// Helper function to calculate distance
-function calculateDistance(point1, point2) {
-  const lat1 = point1[0];
-  const lon1 = point1[1];
-  const lat2 = point2[0];
-  const lon2 = point2[1];
-  
-  const R = 6371; // Radius of the earth in km
-  const dLat = deg2rad(lat2 - lat1);
-  const dLon = deg2rad(lon2 - lon1);
-  const a = 
-    Math.sin(dLat/2) * Math.sin(dLat/2) +
-    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
-    Math.sin(dLon/2) * Math.sin(dLon/2); 
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
-  return R * c; // Distance in km
-}
 
-function deg2rad(deg) {
-  return deg * (Math.PI/180);
-}
-
-// Helper function to calculate ETA
-function calculateEta(point1, point2) {
-  const distance = calculateDistance(point1, point2);
-  // Assume average speed of 40 km/h
-  return Math.round(distance * 60 / 40);
-}
-
-// Helper function to calculate fare
-function calculateFare(point1, point2) {
-  const distance = calculateDistance(point1, point2);
-  // Base fare + distance fare
-  return 10 + (distance * 5);
-}
 
 export default RequestRide;

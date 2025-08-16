@@ -85,7 +85,7 @@ function PassengerDashboard() {
         setChartData({
           ridesByStatus: [completedRidesCount, pendingRides, cancelledRidesCount, acceptedRides],
           popularLocations: pickupData,
-          locationLabels: allLocations.length > 0 ? allLocations : ['Maseru Mall', 'Maseru Central', 'Roma', 'Mafeteng', 'Leribe']
+          locationLabels: allLocations.length > 0 ? allLocations : []
         });
         
       } catch (error) {

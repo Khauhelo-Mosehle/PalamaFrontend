@@ -10,6 +10,7 @@ import "react-toastify/dist/ReactToastify.css";
 import LandingPage from "./pages/LandingPage";
 import Login from "./pages/Auth/Login";
 import Register from "./pages/Auth/Register";
+import EmailVerification from "./pages/Auth/EmailVerification";
 import Profile from "./pages/Profile";
 import AdminDashboard from "./pages/Admin/AdminDashboard";
 import DriverDashboard from "./pages/Driver/DriverDashboard";
@@ -17,6 +18,7 @@ import PassengerDashboard from "./pages/Passenger/PassengerDashboard";
 import AddDriver from "./pages/Admin/AddDriver";
 import ManageDrivers from "./pages/Admin/ManageDrivers";
 import Testimonials from "./pages/Admin/Testimonials";
+import TestimonialManagement from "./pages/Admin/TestimonialManagement";
 import Rides from "./pages/Admin/Rides";
 import Users from "./pages/Admin/Users";
 import AvailableRides from "./pages/Driver/AvailableRides";
@@ -39,6 +41,7 @@ function App() {
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/register" element={<Register />} />
+                <Route path="/verify-email" element={<EmailVerification />} />
                 <Route path="/profile" element={
                   <PrivateRoute>
                     <Profile />
@@ -63,7 +66,7 @@ function App() {
                 } />
                 <Route path="/admin/testimonials" element={
                   <RoleRoute allowedRoles={["admin"]}>
-                    <Testimonials />
+                    <TestimonialManagement />
                   </RoleRoute>
                 } />
                 <Route path="/admin/rides" element={

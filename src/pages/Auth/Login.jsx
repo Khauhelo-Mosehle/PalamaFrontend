@@ -29,7 +29,15 @@ function Login() {
       }
     } catch (error) {
       console.error("Login error:", error);
-      toast.error(error.message || "Login failed. Please check your credentials.");
+      const errorMessage = error.response?.data?.error || error.message || "Login failed. Please check your credentials.";
+      
+      if (errorMessage.includes("verify your email")) {
+        toast.error("Please verify your email address before logging in.", {
+          autoClose: 5000
+        });
+      } else {
+        toast.error(errorMessage);
+      }
     } finally {
       setLoading(false);
     }

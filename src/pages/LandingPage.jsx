@@ -19,39 +19,46 @@ function LandingPage() {
 
   const fetchTestimonials = async () => {
     try {
-      const response = await fetch('/api/testimonials/approved');
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/testimonials/approved`);
       const data = await response.json();
       setTestimonials(data);
     } catch (error) {
-      // Mock data for demo
-      setTestimonials([
-        { id: 1, name: 'Thabo M.', message: 'Excellent service! Very reliable drivers.', rating: 5 },
-        { id: 2, name: 'Nomsa K.', message: 'Quick and affordable rides. Highly recommended!', rating: 5 },
-        { id: 3, name: 'Lerato S.', message: 'Safe and comfortable rides every time.', rating: 4 }
-      ]);
+      console.error('Error fetching testimonials:', error);
+      setTestimonials([]);
     }
   };
 
   const submitTestimonial = async (e) => {
     e.preventDefault();
     try {
-      await fetch('/api/testimonials', {
+      const response = await fetch(`${process.env.REACT_APP_API_URL}/api/testimonials`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(newTestimonial)
       });
-      alert('Thank you! Your testimonial has been submitted for review.');
-      setNewTestimonial({ name: '', message: '', rating: 5 });
-      setShowTestimonialForm(false);
+      
+      if (response.ok) {
+        alert('Thank you! Your testimonial has been submitted for review.');
+      } else {
+        alert('Error submitting testimonial. Please try again.');
+      }
     } catch (error) {
-      alert('Thank you! Your testimonial has been submitted for review.');
-      setNewTestimonial({ name: '', message: '', rating: 5 });
-      setShowTestimonialForm(false);
+      console.error('Error submitting testimonial:', error);
+      alert('Error submitting testimonial. Please try again.');
     }
+    
+    setNewTestimonial({ name: '', message: '', rating: 5 });
+    setShowTestimonialForm(false);
   };
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
+      <style jsx>{`
+        @keyframes scroll {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+      `}</style>
       {/* Header */}
       <header className="glass navbar-fixed">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -260,46 +267,39 @@ function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="text-center mb-16">
             <h2 className="text-3xl font-bold text-slate-900 dark:text-slate-100 mb-4">
-              Transparent Pricing
+              Simple Pricing
             </h2>
             <p className="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-              Fair and competitive rates with no hidden fees.
+              Fair and transparent rates with flexible pricing options.
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <div className="card p-6">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
-                Base Fare
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="card p-8 text-center">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4">
+                Local Rides
               </h3>
-              <div className="text-3xl font-bold text-blue-600 mb-2">M13</div>
-              <p className="text-slate-600 dark:text-slate-400 text-sm">
-                Starting fare for all rides
-              </p>
-              <p className="text-xs text-slate-500 dark:text-slate-500 mt-1">
-                Prices negotiable between passenger and driver
+              <div className="text-4xl font-bold text-blue-600 mb-4">M13</div>
+              <p className="text-slate-600 dark:text-slate-400">
+                Standard fare for local rides within the city
               </p>
             </div>
             
-            <div className="card p-6">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
-                Per Kilometer
+            <div className="card p-8 text-center">
+              <h3 className="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4">
+                Special Rides
               </h3>
-              <div className="text-3xl font-bold text-blue-600 mb-2">M3.50</div>
-              <p className="text-slate-600 dark:text-slate-400 text-sm">
-                Additional charge per km
+              <div className="text-4xl font-bold text-blue-600 mb-4">Negotiable</div>
+              <p className="text-slate-600 dark:text-slate-400">
+                Prices are negotiable between passenger and driver for special trips
               </p>
             </div>
-            
-            <div className="card p-6">
-              <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100 mb-4">
-                Waiting Time
-              </h3>
-              <div className="text-3xl font-bold text-blue-600 mb-2">M1/min</div>
-              <p className="text-slate-600 dark:text-slate-400 text-sm">
-                Charge for waiting time
-              </p>
-            </div>
+          </div>
+          
+          <div className="text-center mt-8">
+            <p className="text-sm text-slate-500 dark:text-slate-500">
+              All prices are subject to agreement between passenger and driver
+            </p>
           </div>
         </div>
       </section>
@@ -313,34 +313,41 @@ function LandingPage() {
             </h2>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
-            {testimonials.map((testimonial) => (
-              <div key={testimonial.id} className="card p-6">
-                {/* Customer Photo */}
-                <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 glass rounded-full flex items-center justify-center mr-4 relative group">
-                    <span className="text-blue-600 font-semibold">
-                      {testimonial.name.charAt(0)}
-                    </span>
-                    <div className="absolute inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="text-white text-xs">Photo</span>
-                    </div>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-slate-900 dark:text-slate-100">{testimonial.name}</p>
-                    <div className="flex">
-                      {[...Array(5)].map((_, i) => (
-                        <span key={i} className={`text-sm ${i < testimonial.rating ? 'text-yellow-400' : 'text-gray-300'}`}>
-                          ⭐
+          {testimonials.length > 0 ? (
+            <div className="relative overflow-hidden mb-12">
+              <div className="flex animate-scroll space-x-8" style={{
+                animation: testimonials.length > 3 ? 'scroll 20s linear infinite' : 'none',
+                width: testimonials.length > 3 ? `${testimonials.length * 400}px` : 'auto'
+              }}>
+                {testimonials.concat(testimonials.length > 3 ? testimonials : []).map((testimonial, index) => (
+                  <div key={`${testimonial.id}-${index}`} className="card p-6 flex-shrink-0" style={{ width: '350px' }}>
+                    <div className="flex items-center mb-4">
+                      <div className="w-12 h-12 glass rounded-full flex items-center justify-center mr-4">
+                        <span className="text-blue-600 font-semibold">
+                          {testimonial.name.charAt(0)}
                         </span>
-                      ))}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-slate-900 dark:text-slate-100">{testimonial.name}</p>
+                        <div className="flex">
+                          {[...Array(5)].map((_, i) => (
+                            <span key={i} className={`text-sm ${i < testimonial.rating ? 'text-yellow-400' : 'text-gray-300'}`}>
+                              ⭐
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
+                    <p className="text-slate-600 dark:text-slate-400 italic">"{testimonial.message}"</p>
                   </div>
-                </div>
-                <p className="text-slate-600 dark:text-slate-400 italic">"{testimonial.message}"</p>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ) : (
+            <div className="text-center mb-12 py-12">
+              <p className="text-slate-600 dark:text-slate-400">No testimonials available yet. Be the first to share your experience!</p>
+            </div>
+          )}
           
           <div className="text-center">
             <button

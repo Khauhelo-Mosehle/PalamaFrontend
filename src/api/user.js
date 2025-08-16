@@ -7,9 +7,9 @@ export const getAllUsers = () => axios.get('/users');
 export const toggleUserStatus = (id, isActive) =>
   axios.patch(`/users/${id}/status`, { isActive });
 
-// Register a new driver
+// Register a new driver (admin only)
 export const addDriver = (data) =>
-  axios.post('/users/register', { ...data, role: 'driver' });
+  axios.post('/auth/register-driver', data);
 
 // Update user profile
 export const updateProfile = (data) =>

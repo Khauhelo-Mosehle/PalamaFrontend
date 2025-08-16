@@ -11,6 +11,7 @@ function AddDriver() {
     name: "",
     email: "",
     password: "",
+    phone: "",
     vehicleType: "",
     vehicleModel: "",
     vehiclePlate: "",
@@ -31,6 +32,7 @@ function AddDriver() {
         name: "",
         email: "",
         password: "",
+        phone: "",
         vehicleType: "",
         vehicleModel: "",
         vehiclePlate: "",
@@ -81,6 +83,14 @@ function AddDriver() {
             className="w-full px-4 py-2 border rounded"
             placeholder="Password"
             required
+          />
+          <input
+            name="phone"
+            type="tel"
+            value={form.phone}
+            onChange={handleChange}
+            className="w-full px-4 py-2 border rounded"
+            placeholder="Phone Number (optional)"
           />
           <input
             name="vehicleType"
